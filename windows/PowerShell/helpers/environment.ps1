@@ -1,9 +1,13 @@
 ﻿# Preferencias comuns, com os nomes de encoding aceitos por cada versao.
-$utf8 = [Text.UTF8Encoding]::new($false)
+$utf8 = [System.Text.Encoding]::UTF8
 $OutputEncoding = $utf8
 [Console]::InputEncoding = $utf8
 [Console]::OutputEncoding = $utf8
-$encodingName = if ($PSVersionTable.PSVersion.Major -ge 7) { 'utf8NoBOM' } else { 'utf8' }
+$encodingName = if ($PSVersionTable.PSVersion.Major -ge 7) {
+  'utf8NoBOM' 
+} else {
+  'utf8' 
+}
 foreach ($command in @('Out-File', 'Set-Content', 'Add-Content', 'Export-Csv')) {
   $PSDefaultParameterValues["${command}:Encoding"] = $encodingName
 }
@@ -23,7 +27,7 @@ $env:COOLIFY_BASE_URL = 'https://coolify.drg.ink'
 
 $wingetLinks = Join-Path $env:LOCALAPPDATA 'Microsoft\WinGet\Links'
 if ((Test-Path -LiteralPath $wingetLinks -PathType Container) -and
-    ($env:Path -split ';' | ForEach-Object { $_.TrimEnd('\') }) -notcontains $wingetLinks) {
+  ($env:Path -split ';' | ForEach-Object { $_.TrimEnd('\') }) -notcontains $wingetLinks) {
   $env:Path = "$wingetLinks;$env:Path"
 }
 
@@ -42,7 +46,9 @@ function source {
   param([Parameter(Mandatory = $true)][string]$Path)
   foreach ($line in (Get-Content -LiteralPath $Path -Encoding UTF8 -ErrorAction Stop)) {
     $line = $line.Trim()
-    if (-not $line -or $line.StartsWith('#')) { continue }
+    if (-not $line -or $line.StartsWith('#')) {
+      continue 
+    }
     $parts = $line.Split('=', 2)
     if ($parts.Length -eq 2 -and $parts[0].Trim() -match '^[A-Za-z_][A-Za-z0-9_]*$') {
       $name = $parts[0].Trim()

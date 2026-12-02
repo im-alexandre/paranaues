@@ -55,6 +55,7 @@ function np {
   } finally {
     Pop-Location
   }
+  . $PROFILE.CurrentUserAllHosts
 }
 
 function npm {
@@ -109,28 +110,50 @@ function cdf {
     }
   }
 
-  $preview = 'powershell -NoLogo -NoProfile -Command "Get-ChildItem -LiteralPath ''{}'' -Force | Select-Object Mode,LastWriteTime,Name | Format-Table -AutoSize | Out-String -Width 200"'
+  # O fzf roda o preview via cmd.exe e envolve {} em aspas duplas; por isso
+  # o preview vive em um script .ps1 e recebe o caminho como argumento.
+  $previewScript = Join-Path ([System.IO.Path]::GetTempPath()) 'cdf-preview.ps1'
+  Set-Content -LiteralPath $previewScript -Encoding UTF8 -Value @'
+param([string]$Dir)
+Get-ChildItem -LiteralPath $Dir -Force -ErrorAction SilentlyContinue |
+  Select-Object Mode, LastWriteTime, Name |
+  Format-Table -AutoSize |
+  Out-String -Width 200
+'@
+  $shell = (Get-Process -Id $PID).Path
+  $preview = "`"$shell`" -NoLogo -NoProfile -File `"$previewScript`" {}"
+
+  # Remove a barra final (exceto em raízes como D:\) para não escapar as aspas no preview
+  $items = $items |
+    Where-Object { $_ -and $_.Trim() } |
+    ForEach-Object {
+      $p = $_.Trim()
+      if ($p.Length -gt 3) { $p.TrimEnd('\', '/') } else { $p }
+    } |
+    Select-Object -Unique
 
   $target = $items |
-    Where-Object { $_ -and $_.Trim() } |
-    Select-Object -Unique |
-    fzf --prompt "Diretórios [$base]> " --height 80% --reverse --preview $preview
+    fzf --prompt "Diretórios [$base]> " --height 80% --reverse --preview $preview |
+    Select-Object -First 1
 
   if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($target)) {
     return
   }
 
-  Set-Location -LiteralPath $target
-}
+  $target = $target.Trim()
 
-function gpoe {
-  $directory = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'PowerShell'
-  poe -C $directory @args
+  # Garante que o drive exista na sessão (PSDrive pode não conhecer drives montados depois)
+  if ($target -match '^([A-Za-z]):' -and -not (Get-PSDrive -Name $Matches[1] -ErrorAction SilentlyContinue)) {
+    New-PSDrive -Name $Matches[1] -PSProvider FileSystem -Root "$($Matches[1]):\" -Scope Global | Out-Null
+  }
+
+  Set-Location -LiteralPath $target
 }
 
 function nc {
   Set-Location -LiteralPath (Join-Path $env:LOCALAPPDATA 'nvim') -ErrorAction Stop
   nvim .
+  Set-Location -
 }
 
 function open_splits {
