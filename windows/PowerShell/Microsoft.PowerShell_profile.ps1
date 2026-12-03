@@ -11,8 +11,8 @@ if ((Test-Path -LiteralPath $wingetLinks) -and
 $helpersDir = Join-Path (Split-Path -Parent $PROFILE) "helpers"
 $helperScripts = @(
   "openclaw.ps1"
-  "api-keys.ps1"
   "profile-core.ps1"
+  "api-keys.ps1"
 )
 
 foreach ($helperScript in $helperScripts) {
@@ -40,8 +40,6 @@ foreach ($chocolateyRoot in $chocolateyRoots) {
     break
   }
 }
-
-. C:\Users\alexandre\.credenciais\api_keys.ps1
 
 # Forca npm/npx a usar os launchers .cmd para evitar associacao quebrada de .ps1.
 function npm {
@@ -93,5 +91,10 @@ $env:PYTHONUTF8 = '1'
 $env:PYTHONIOENCODING = 'utf-8'
 $env:LESSCHARSET = 'utf-8'
 $env:CLAUDE_CODE_USE_POWERSHELL_TOOL = "1"
+$env:JAVA_HOME = 'C:\Program Files\Microsoft\jdk-21.0.12.101-hotspot'
+$env:MAVEN_HOME = 'C:\Program Files\JetBrains\IntelliJ IDEA 2026.2.4\plugins\maven-plugin\lib\maven3'
+$env:Path = "$env:JAVA_HOME\bin;$env:MAVEN_HOME\bin;$env:Path"
+
+& "~/paranaues/windows/start-winget-proxy.ps1"
 
 chcp 65001 > $null

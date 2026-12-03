@@ -5,7 +5,9 @@ $bridge = Join-Path $PSScriptRoot 'winget-proxy-bridge.js'
 $listener = Get-NetTCPConnection -LocalPort $port -State Listen -ErrorAction SilentlyContinue |
   Where-Object { $_.LocalAddress -eq '127.0.0.1' }
 
-if ($listener) { exit 0 }
+if ($listener) {
+  exit 0 
+}
 
 $nodePath = (Get-Command node -ErrorAction SilentlyContinue).Source
 if (-not $nodePath) {
@@ -16,4 +18,4 @@ if (-not $nodePath) {
 }
 
 $env:WINGET_PROXY_PORT = [string]$port
-Start-Process -FilePath $nodePath -ArgumentList @('"' + $bridge + '"') -WindowStyle Hidden
+Start-Process -FilePath $nodePath -ArgumentList @('"' + $bridge + '"') -WindowStyle Hidden -PassThru

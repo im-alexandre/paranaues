@@ -158,6 +158,12 @@
                 "icon": "C:\\Users\\alexandre\\AppData\\Local\\anaconda3\\Menu\\anaconda_prompt.ico",
                 "name": "Anaconda Prompt (anaconda3)",
                 "startingDirectory": "%USERPROFILE%"
+            },
+            {
+                "guid": "{5fb123f1-af88-5b5c-8953-d14a8def1978}",
+                "hidden": false,
+                "name": "PowerShell 7",
+                "source": "Windows.Terminal.PowershellCore"
             }
         ]
     },
