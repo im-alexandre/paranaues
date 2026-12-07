@@ -70,6 +70,18 @@ if ($Host.Name -eq 'ConsoleHost' -and -not [Console]::IsInputRedirected -and -no
   Set-PSReadLineKeyHandler -ViMode Command -Chord 'v' -Function ViEditVisually
 }
 
+function Update-Path {
+  $env:Path = @(
+    [Environment]::GetEnvironmentVariable("Path", "Machine")
+    [Environment]::GetEnvironmentVariable("Path", "User")
+  ) -join ";"
+}
+Set-Alias refreshenv Update-Path
+
+function luap {
+  lua $env:APPDATA\luarocks\bin\rep.lua @args
+}
+
 $env:PYTHONUTF8 = '1'
 $env:PYTHONIOENCODING = 'utf-8'
 $env:LESSCHARSET = 'utf-8'
@@ -79,3 +91,4 @@ $env:MAVEN_HOME = 'C:\Program Files\JetBrains\IntelliJ IDEA 2026.2.4\plugins\mav
 $env:Path = "$env:JAVA_HOME\bin;$env:MAVEN_HOME\bin;$env:Path"
 
 & "~/paranaues/windows/start-winget-proxy.ps1"
+

@@ -9,12 +9,16 @@
     "keybindings": 
     [
         {
+            "id": null,
+            "keys": "ctrl+shift+3"
+        },
+        {
             "id": "Terminal.DuplicatePaneAuto",
             "keys": "alt+shift+d"
         },
         {
             "id": null,
-            "keys": "ctrl+shift+3"
+            "keys": "ctrl+shift+1"
         },
         {
             "id": "Terminal.OpenNewTab",
@@ -22,19 +26,11 @@
         },
         {
             "id": null,
-            "keys": "ctrl+shift+1"
-        },
-        {
-            "id": "Terminal.PasteFromClipboard",
-            "keys": "ctrl+v"
+            "keys": "ctrl+shift+4"
         },
         {
             "id": null,
             "keys": "ctrl+shift+t"
-        },
-        {
-            "id": null,
-            "keys": "ctrl+shift+4"
         },
         {
             "id": null,

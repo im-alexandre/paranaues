@@ -1,5 +1,9 @@
 $ErrorActionPreference = 'Stop'
 
+if (-not $env:HTTPS_PROXY -and -not $env:HTTP_PROXY) {
+  exit 0
+}
+
 $port = 18080
 $bridge = Join-Path $PSScriptRoot 'winget-proxy-bridge.js'
 $listener = [System.Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners() |
