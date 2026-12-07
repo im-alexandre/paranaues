@@ -2,8 +2,8 @@ $ErrorActionPreference = 'Stop'
 
 $port = 18080
 $bridge = Join-Path $PSScriptRoot 'winget-proxy-bridge.js'
-$listener = Get-NetTCPConnection -LocalPort $port -State Listen -ErrorAction SilentlyContinue |
-  Where-Object { $_.LocalAddress -eq '127.0.0.1' }
+$listener = [System.Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners() |
+  Where-Object { $_.Port -eq $port -and $_.Address.ToString() -eq '127.0.0.1' }
 
 if ($listener) {
   exit 0 
