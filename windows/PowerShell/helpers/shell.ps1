@@ -6,7 +6,11 @@
 
   $parts = $location.Path.Split([IO.Path]::DirectorySeparatorChar)
   $short = ($parts | Select-Object -Last 2) -join '\'
-  $title = if ($short.Length -gt 25) { $parts[-1] } else { $short }
+  $title = if ($short.Length -gt 25) {
+    $parts[-1] 
+  } else {
+    $short 
+  }
   if ($host.UI.RawUI.WindowTitle -match 'PANE\s+(\d+)') {
     $env:PANE = $Matches[1]
   }
@@ -35,7 +39,11 @@
   if ($env:CONDA_DEFAULT_ENV) {
     Write-Host "($(($env:CONDA_DEFAULT_ENV -split '\\')[-1]))" -NoNewline -ForegroundColor Yellow
   }
-  $psTag = if ($PSVersionTable.PSVersion.Major -ge 7) { '[PS-7]' } else { '[PS-5]' }
+  $psTag = if ($PSVersionTable.PSVersion.Major -ge 7) {
+    '[PS-7]' 
+  } else {
+    '[PS-5]' 
+  }
   Write-Host $psTag -NoNewline -ForegroundColor Magenta
   Write-Host "{$env:COMPUTERNAME}" -NoNewline -ForegroundColor DarkGreen
   if ($env:PANE) {
@@ -61,3 +69,13 @@ if ($Host.Name -eq 'ConsoleHost' -and -not [Console]::IsInputRedirected -and -no
   }
   Set-PSReadLineKeyHandler -ViMode Command -Chord 'v' -Function ViEditVisually
 }
+
+$env:PYTHONUTF8 = '1'
+$env:PYTHONIOENCODING = 'utf-8'
+$env:LESSCHARSET = 'utf-8'
+$env:CLAUDE_CODE_USE_POWERSHELL_TOOL = "1"
+$env:JAVA_HOME = 'C:\Program Files\Microsoft\jdk-21.0.12.101-hotspot'
+$env:MAVEN_HOME = 'C:\Program Files\JetBrains\IntelliJ IDEA 2026.2.4\plugins\maven-plugin\lib\maven3'
+$env:Path = "$env:JAVA_HOME\bin;$env:MAVEN_HOME\bin;$env:Path"
+
+& "~/paranaues/windows/start-winget-proxy.ps1"

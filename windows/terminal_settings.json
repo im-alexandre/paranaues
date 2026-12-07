@@ -1,200 +1,234 @@
 {
-  "$help": "https://aka.ms/terminal-documentation",
-  "$schema": "https://aka.ms/terminal-profiles-schema",
-  "actions": [],
-  "alwaysShowTabs": true,
-  "copyFormatting": "none",
-  "copyOnSelect": false,
-  "defaultProfile": "{574e775e-4f2a-5b96-ac1e-a2962a402336}",
-  "keybindings": [
+    "$help": "https://aka.ms/terminal-documentation",
+    "$schema": "https://aka.ms/terminal-profiles-schema",
+    "actions": [],
+    "alwaysShowTabs": true,
+    "copyFormatting": "none",
+    "copyOnSelect": false,
+    "defaultProfile": "{574e775e-4f2a-5b96-ac1e-a2962a402336}",
+    "keybindings": 
+    [
+        {
+            "id": "Terminal.DuplicatePaneAuto",
+            "keys": "alt+shift+d"
+        },
+        {
+            "id": null,
+            "keys": "ctrl+shift+3"
+        },
+        {
+            "id": "Terminal.OpenNewTab",
+            "keys": "ctrl+t"
+        },
+        {
+            "id": null,
+            "keys": "ctrl+shift+1"
+        },
+        {
+            "id": "Terminal.PasteFromClipboard",
+            "keys": "ctrl+v"
+        },
+        {
+            "id": null,
+            "keys": "ctrl+shift+t"
+        },
+        {
+            "id": null,
+            "keys": "ctrl+shift+4"
+        },
+        {
+            "id": null,
+            "keys": "ctrl+shift+2"
+        },
+        {
+            "id": "Terminal.OpenNewTabProfile0",
+            "keys": "ctrl+0"
+        },
+        {
+            "id": "Terminal.OpenNewTabProfile1",
+            "keys": "ctrl+1"
+        },
+        {
+            "id": "Terminal.OpenNewTabProfile2",
+            "keys": "ctrl+2"
+        },
+        {
+            "id": "Terminal.OpenNewTabProfile3",
+            "keys": "ctrl+3"
+        }
+    ],
+    "newTabMenu": 
+    [
+        {
+            "icon": null,
+            "profile": "{e4b440d3-672f-43d3-8163-697d6517a79e}",
+            "type": "profile"
+        },
+        {
+            "icon": null,
+            "profile": "{574e775e-4f2a-5b96-ac1e-a2962a402336}",
+            "type": "profile"
+        },
+        {
+            "type": "remainingProfiles"
+        }
+    ],
+    "newTabPosition": "afterCurrentTab",
+    "profiles": 
     {
-      "id": "Terminal.DuplicatePaneAuto",
-      "keys": "alt+shift+d"
+        "defaults": 
+        {
+            "colorScheme": "Gruvbox Material",
+            "font": 
+            {
+                "face": "JetBrainsMono Nerd Font Mono",
+                "size": 14,
+                "weight": "normal"
+            },
+            "opacity": 100,
+            "padding": "0,0,0,0",
+            "useAcrylic": true
+        },
+        "list": 
+        [
+            {
+                "commandline": "pwsh.exe",
+                "guid": "{574e775e-4f2a-5b96-ac1e-a2962a402336}",
+                "hidden": false,
+                "name": "PowerShell",
+                "source": "Windows.Terminal.PowershellCore"
+            },
+            {
+                "antialiasingMode": "cleartype",
+                "commandline": "pwsh.exe",
+                "elevate": true,
+                "guid": "{e4b440d3-672f-43d3-8163-697d6517a79e}",
+                "hidden": false,
+                "name": "PowerShell (Admin)",
+                "startingDirectory": "%USERPROFILE%"
+            },
+            {
+                "commandline": "%SystemRoot%\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+                "guid": "{61c54bbd-c2c6-5271-96e7-009a87ff44bf}",
+                "hidden": true,
+                "name": "Windows PowerShell"
+            },
+            {
+                "commandline": "%SystemRoot%\\System32\\cmd.exe",
+                "guid": "{0caa0dad-35be-5f56-a8ff-afceeeaa6101}",
+                "hidden": true,
+                "name": "Command Prompt"
+            },
+            {
+                "guid": "{b453ae62-4e3d-5e58-b989-0a998ec441b8}",
+                "hidden": true,
+                "name": "Azure Cloud Shell",
+                "source": "Windows.Terminal.Azure"
+            },
+            {
+                "commandline": "\"%WINDIR%\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -ExecutionPolicy ByPass -NoExit -Command & 'C:\\Users\\alexandre\\AppData\\Local\\anaconda3\\shell\\condabin\\conda-hook.ps1' ; conda activate 'C:\\Users\\alexandre\\AppData\\Local\\anaconda3' ",
+                "guid": "{eed49005-877d-5de2-94d5-5ce5e370f8c3}",
+                "hidden": true,
+                "icon": "C:\\Users\\alexandre\\AppData\\Local\\anaconda3\\Menu\\anaconda_powershell_prompt.ico",
+                "name": "Anaconda PowerShell Prompt (anaconda3)",
+                "startingDirectory": "%USERPROFILE%"
+            },
+            {
+                "commandline": "\"%WINDIR%\\System32\\cmd.exe\" /K C:\\Users\\alexandre\\AppData\\Local\\anaconda3\\Scripts\\activate.bat C:\\Users\\alexandre\\AppData\\Local\\anaconda3",
+                "guid": "{e78b37b4-0017-568b-9279-1abde5e14cde}",
+                "hidden": true,
+                "icon": "C:\\Users\\alexandre\\AppData\\Local\\anaconda3\\Menu\\anaconda_prompt.ico",
+                "name": "Anaconda Prompt (anaconda3)",
+                "startingDirectory": "%USERPROFILE%"
+            },
+            {
+                "commandline": "C:\\WINDOWS\\system32\\wsl.exe -d Ubuntu --cd \"~\"",
+                "cursorShape": "filledBox",
+                "guid": "{3fbe7b53-6d72-4a00-882b-67010cdf926b}",
+                "hidden": false,
+                "icon": "C:\\Users\\alexandre\\AppData\\Local\\wsl\\{54c8ed53-a3f0-4fd6-9dda-b3f93657a6e7}\\shortcut.ico",
+                "name": "Ubuntu",
+                "pathTranslationStyle": "wsl",
+                "startingDirectory": "C:\\Users\\alexandre",
+                "suppressApplicationTitle": true
+            }
+        ]
     },
-    {
-      "id": "Terminal.PasteFromClipboard",
-      "keys": "ctrl+shift+v"
-    },
-    {
-      "id": "Terminal.PasteFromClipboard",
-      "keys": "shift+insert"
-    },
-    {
-      "id": "Terminal.Unbound",
-      "keys": "ctrl+v"
-    }
-  ],
-  "newTabMenu": [
-    {
-      "icon": null,
-      "profile": "{e4b440d3-672f-43d3-8163-697d6517a79e}",
-      "type": "profile"
-    },
-    {
-      "icon": null,
-      "profile": "{574e775e-4f2a-5b96-ac1e-a2962a402336}",
-      "type": "profile"
-    },
-    {
-      "type": "remainingProfiles"
-    }
-  ],
-  "newTabPosition": "afterCurrentTab",
-  "profiles": {
-    "defaults": {
-      "colorScheme": "Gruvbox Material",
-      "font": {
-        "face": "JetBrainsMono Nerd Font Mono",
-        "size": 14,
-        "weight": "normal"
-      },
-      "opacity": 100,
-      "padding": "0,0,0,0",
-      "useAcrylic": true
-    },
-    "list": [
-      {
-        "commandline": "%SystemRoot%\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
-        "guid": "{61c54bbd-c2c6-5271-96e7-009a87ff44bf}",
-        "hidden": false,
-        "name": "Windows PowerShell"
-      },
-      {
-        "commandline": "%SystemRoot%\\System32\\cmd.exe",
-        "guid": "{0caa0dad-35be-5f56-a8ff-afceeeaa6101}",
-        "hidden": false,
-        "name": "Command Prompt"
-      },
-      {
-        "commandline": "pwsh.exe",
-        "guid": "{574e775e-4f2a-5b96-ac1e-a2962a402336}",
-        "hidden": false,
-        "name": "PowerShell",
-        "source": "Windows.Terminal.PowershellCore"
-      },
-      {
-        "guid": "{b453ae62-4e3d-5e58-b989-0a998ec441b8}",
-        "hidden": true,
-        "name": "Azure Cloud Shell",
-        "source": "Windows.Terminal.Azure"
-      },
-      {
-        "antialiasingMode": "cleartype",
-        "commandline": "pwsh.exe",
-        "elevate": true,
-        "guid": "{e4b440d3-672f-43d3-8163-697d6517a79e}",
-        "hidden": false,
-        "name": "PowerShell (Admin)",
-        "startingDirectory": "%USERPROFILE%"
-      },
-      {
-        "guid": "{5db0b150-5092-517a-a512-4e3a96e01e28}",
-        "hidden": false,
-        "name": "Developer Command Prompt for VS 2022",
-        "source": "Windows.Terminal.VisualStudio"
-      },
-      {
-        "guid": "{e153ebca-afeb-5bea-bb1f-2cbde34b8a58}",
-        "hidden": false,
-        "name": "Developer PowerShell for VS 2022",
-        "source": "Windows.Terminal.VisualStudio"
-      },
-      {
-        "guid": "{db1d8c35-5f1f-5c6e-bf9b-ade86c5c16c4}",
-        "hidden": false,
-        "name": "Ubuntu",
-        "source": "Microsoft.WSL"
-      },
-      {
-        "commandline": "\"%WINDIR%\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -ExecutionPolicy ByPass -NoExit -Command & 'C:\\Users\\alexandre\\AppData\\Local\\anaconda3\\shell\\condabin\\conda-hook.ps1' ; conda activate 'C:\\Users\\alexandre\\AppData\\Local\\anaconda3' ",
-        "guid": "{eed49005-877d-5de2-94d5-5ce5e370f8c3}",
-        "icon": "C:\\Users\\alexandre\\AppData\\Local\\anaconda3\\Menu\\anaconda_powershell_prompt.ico",
-        "name": "Anaconda PowerShell Prompt (anaconda3)",
-        "startingDirectory": "%USERPROFILE%"
-      },
-      {
-        "commandline": "\"%WINDIR%\\System32\\cmd.exe\" /K C:\\Users\\alexandre\\AppData\\Local\\anaconda3\\Scripts\\activate.bat C:\\Users\\alexandre\\AppData\\Local\\anaconda3",
-        "guid": "{e78b37b4-0017-568b-9279-1abde5e14cde}",
-        "icon": "C:\\Users\\alexandre\\AppData\\Local\\anaconda3\\Menu\\anaconda_prompt.ico",
-        "name": "Anaconda Prompt (anaconda3)",
-        "startingDirectory": "%USERPROFILE%"
-      }
-    ]
-  },
-  "rendering.graphicsAPI": "direct2d",
-  "rendering.software": true,
-  "schemes": [
-    {
-      "background": "#282828",
-      "black": "#1D2021",
-      "blue": "#458588",
-      "brightBlack": "#928374",
-      "brightBlue": "#83A598",
-      "brightCyan": "#8EC07C",
-      "brightGreen": "#B8BB26",
-      "brightPurple": "#D3869B",
-      "brightRed": "#FB4934",
-      "brightWhite": "#EBDBB2",
-      "brightYellow": "#FABD2F",
-      "cursorColor": "#FE8019",
-      "cyan": "#689D6A",
-      "foreground": "#EBDBB2",
-      "green": "#98971A",
-      "name": "Gruvbox Dark",
-      "purple": "#B16286",
-      "red": "#CC241D",
-      "selectionBackground": "#504945",
-      "white": "#A89984",
-      "yellow": "#D79921"
-    },
-    {
-      "background": "#FBF1C7",
-      "black": "#282828",
-      "blue": "#458588",
-      "brightBlack": "#928374",
-      "brightBlue": "#076678",
-      "brightCyan": "#427B58",
-      "brightGreen": "#79740E",
-      "brightPurple": "#8F3F71",
-      "brightRed": "#9D0006",
-      "brightWhite": "#3C3836",
-      "brightYellow": "#B57614",
-      "cursorColor": "#D65D0E",
-      "cyan": "#689D6A",
-      "foreground": "#3C3836",
-      "green": "#98971A",
-      "name": "Gruvbox Light",
-      "purple": "#B16286",
-      "red": "#CC241D",
-      "selectionBackground": "#EBDBB2",
-      "white": "#A89984",
-      "yellow": "#D79921"
-    },
-    {
-      "background": "#32302F",
-      "black": "#282828",
-      "blue": "#7DAEA3",
-      "brightBlack": "#665C54",
-      "brightBlue": "#9DC3C2",
-      "brightCyan": "#A7C7A2",
-      "brightGreen": "#BBC585",
-      "brightPurple": "#E1ACBB",
-      "brightRed": "#EF938E",
-      "brightWhite": "#F2E5BC",
-      "brightYellow": "#E0C080",
-      "cursorColor": "#E78A4E",
-      "cyan": "#89B482",
-      "foreground": "#D4BE98",
-      "green": "#A9B665",
-      "name": "Gruvbox Material",
-      "purple": "#D3869B",
-      "red": "#EA6962",
-      "selectionBackground": "#504945",
-      "white": "#D4BE98",
-      "yellow": "#D8A657"
-    }
-  ],
-  "showTabsInTitlebar": false,
-  "themes": [],
-  "warning.multiLinePaste": "always"
+    "rendering.graphicsAPI": "direct2d",
+    "rendering.software": true,
+    "schemes": 
+    [
+        {
+            "background": "#282828",
+            "black": "#1D2021",
+            "blue": "#458588",
+            "brightBlack": "#928374",
+            "brightBlue": "#83A598",
+            "brightCyan": "#8EC07C",
+            "brightGreen": "#B8BB26",
+            "brightPurple": "#D3869B",
+            "brightRed": "#FB4934",
+            "brightWhite": "#EBDBB2",
+            "brightYellow": "#FABD2F",
+            "cursorColor": "#FE8019",
+            "cyan": "#689D6A",
+            "foreground": "#EBDBB2",
+            "green": "#98971A",
+            "name": "Gruvbox Dark",
+            "purple": "#B16286",
+            "red": "#CC241D",
+            "selectionBackground": "#504945",
+            "white": "#A89984",
+            "yellow": "#D79921"
+        },
+        {
+            "background": "#FBF1C7",
+            "black": "#282828",
+            "blue": "#458588",
+            "brightBlack": "#928374",
+            "brightBlue": "#076678",
+            "brightCyan": "#427B58",
+            "brightGreen": "#79740E",
+            "brightPurple": "#8F3F71",
+            "brightRed": "#9D0006",
+            "brightWhite": "#3C3836",
+            "brightYellow": "#B57614",
+            "cursorColor": "#D65D0E",
+            "cyan": "#689D6A",
+            "foreground": "#3C3836",
+            "green": "#98971A",
+            "name": "Gruvbox Light",
+            "purple": "#B16286",
+            "red": "#CC241D",
+            "selectionBackground": "#EBDBB2",
+            "white": "#A89984",
+            "yellow": "#D79921"
+        },
+        {
+            "background": "#32302F",
+            "black": "#282828",
+            "blue": "#7DAEA3",
+            "brightBlack": "#665C54",
+            "brightBlue": "#9DC3C2",
+            "brightCyan": "#A7C7A2",
+            "brightGreen": "#BBC585",
+            "brightPurple": "#E1ACBB",
+            "brightRed": "#EF938E",
+            "brightWhite": "#F2E5BC",
+            "brightYellow": "#E0C080",
+            "cursorColor": "#E78A4E",
+            "cyan": "#89B482",
+            "foreground": "#D4BE98",
+            "green": "#A9B665",
+            "name": "Gruvbox Material",
+            "purple": "#D3869B",
+            "red": "#EA6962",
+            "selectionBackground": "#504945",
+            "white": "#D4BE98",
+            "yellow": "#D8A657"
+        }
+    ],
+    "showTabsInTitlebar": false,
+    "themes": [],
+    "warning.multiLinePaste": "always"
 }
