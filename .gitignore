@@ -1,2 +1,4 @@
 .vscode/settings.json
 windows/.api_keys
+/windows/PowerShell/helpers/proxy.ps1
+/windows/PowerShell/helpers/shell.ps1
